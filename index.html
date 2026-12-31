@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amsyar Bakery — Artisan Cakes, Pastries &amp; Fresh Breads</title>
+  <meta name="description" content="Order freshly baked cakes, flaky croissants, sourdough loaves, and specialty drinks from Amsyar Bakery. Browse menu, customize your order, pay seamlessly, and track live order status." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="Go to Amsyar Bakery Menu">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M9.5 22.5C9.5 16.5 13 11.5 18 11.5C23 11.5 26.5 16.5 26.5 22.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M13 15.2C14.8 16.6 15.8 18.6 16.1 21.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M18 13.5C18 16 18 18.8 18 21.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M23 15.2C21.2 16.6 20.2 18.6 19.9 21.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M8 23H28" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Amsyar Bakery</span>
+          <span class="brand-tagline">Baked Fresh Daily</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <button type="button" class="nav-link active" data-view="menu">
+          <span>Menu</span>
+        </button>
+        <button type="button" class="nav-link" data-view="checkout">
+          <span>Payment</span>
+          <span class="nav-dot" id="checkoutReadyDot" hidden></span>
+        </button>
+        <button type="button" class="nav-link" data-view="orders">
+          <span>My Orders</span>
+          <span class="nav-badge" id="ordersCountBadge">0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="cart-trigger" id="openCartBtn" aria-label="Open shopping cart">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 7h12l1 13H5L6 7z"/>
+            <path d="M9 7V5.5A3 3 0 0 1 12 2.5a3 3 0 0 1 3 3V7"/>
+          </svg>
+          <span class="cart-trigger-label">Cart</span>
+          <span class="cart-count" id="cartCountBadge">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="appMain">
+    <!-- ==================== VIEW 1: MENU ==================== -->
+    <section class="view active" id="viewMenu" aria-label="Bakery Menu">
+      <!-- Editorial Hero -->
+      <div class="hero">
+        <div class="hero-media">
+          <img src="images/hero.jpg" alt="Freshly baked croissants, sourdough loaves, pandan layer cake, and burnt cheesecake at Amsyar Bakery" id="heroImg" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="container hero-content">
+          <span class="hero-eyebrow">Est. 2019 &middot; Small-Batch Artisan Bakery</span>
+          <h1 class="hero-title">Warm from our oven to <em>your table.</em></h1>
+          <p class="hero-subtitle">Hand-laminated pastries, Malaysian-inspired layer cakes, naturally leavened sourdough, and slow-brewed cafe drinks — ready for pickup or same-day delivery.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary btn-lg" id="heroOrderBtn">
+              Explore Menu
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+            <button type="button" class="btn btn-glass btn-lg" id="heroOrdersBtn">
+              View My Orders
+            </button>
+          </div>
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <strong>7:00 AM</strong>
+              <span>First Bake Out</span>
+            </div>
+            <div class="hero-meta-divider" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <strong>100% Halal</strong>
+              <span>Muslim-Owned</span>
+            </div>
+            <div class="hero-meta-divider" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <strong>Use AMSYAR10</strong>
+              <span>10% Off First Order</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- How It Works Strip -->
+      <div class="steps-strip">
+        <div class="container steps-grid">
+          <div class="step-pill">
+            <span class="step-num">01</span>
+            <div>
+              <strong>Select Order</strong>
+              <p>Pick your bakes, sizes &amp; notes</p>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-num">02</span>
+            <div>
+              <strong>Buy Order</strong>
+              <p>Review cart, promo &amp; delivery</p>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-num">03</span>
+            <div>
+              <strong>Pay Easily</strong>
+              <p>Card, DuitNow QR, FPX or Cash</p>
+            </div>
+          </div>
+          <div class="step-pill">
+            <span class="step-num">04</span>
+            <div>
+              <strong>View Order</strong>
+              <p>Track baking status &amp; receipts</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Menu Section -->
+      <div class="container menu-section" id="menuCatalog">
+        <div class="menu-header">
+          <div>
+            <span class="section-eyebrow">Today's Bake List</span>
+            <h2 class="section-title">Select Your Order</h2>
+          </div>
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input type="search" id="menuSearchInput" placeholder="Search croissants, pandan cake, sourdough..." aria-label="Search bakery menu" />
+            <button type="button" class="search-clear" id="clearSearchBtn" hidden aria-label="Clear search">&times;</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product categories">
+            <button type="button" class="cat-tab active" data-category="all" role="tab" aria-selected="true">All Bakes</button>
+            <button type="button" class="cat-tab" data-category="cakes" role="tab" aria-selected="false">Cakes</button>
+            <button type="button" class="cat-tab" data-category="pastries" role="tab" aria-selected="false">Pastries</button>
+            <button type="button" class="cat-tab" data-category="breads" role="tab" aria-selected="false">Breads</button>
+            <button type="button" class="cat-tab" data-category="boxes" role="tab" aria-selected="false">Gift Boxes</button>
+          </div>
+          <div class="sort-wrap">
+            <label for="menuSortSelect">Sort:</label>
+            <select id="menuSortSelect">
+              <option value="featured">Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name">Name (A–Z)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="empty-state" id="menuEmptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">🥐</div>
+          <h3>No bakes match your search</h3>
+          <p>Try clearing your filter or searching for another item like "croissant", "pandan", or "sourdough".</p>
+          <button type="button" class="btn btn-secondary" id="resetMenuFiltersBtn">Show All Bakes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: CHECKOUT & PAYMENT ==================== -->
+    <section class="view" id="viewCheckout" aria-label="Checkout and Payment">
+      <div class="container page-section">
+        <div class="page-head">
+          <button type="button" class="back-link" id="backToMenuFromCheckout">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+            Back to Menu
+          </button>
+          <span class="section-eyebrow">Complete Purchase</span>
+          <h1 class="section-title">Buy Order &amp; Payment</h1>
+        </div>
+
+        <!-- Empty Cart Fallback -->
+        <div class="empty-card" id="checkoutEmptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">🛍️</div>
+          <h2>Your basket is currently empty</h2>
+          <p>Select your favorite cakes, pastries, or coffee before proceeding to payment.</p>
+          <button type="button" class="btn btn-primary" data-go-view="menu">Browse Menu</button>
+        </div>
+
+        <!-- Checkout Form Grid -->
+        <form class="checkout-grid" id="checkoutForm" novalidate>
+          <div class="checkout-main">
+            <!-- Step 1: Fulfillment & Customer -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <span class="panel-step">1</span>
+                <div>
+                  <h2>Customer &amp; Fulfillment</h2>
+                  <p>Tell us who this bake is for and how you'd like to receive it.</p>
+                </div>
+              </div>
+
+              <div class="segmented-control" role="group" aria-label="Fulfillment method">
+                <button type="button" class="seg-btn active" data-fulfillment="pickup">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l2-5h14l2 5"/><path d="M3 9v10a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V9"/><path d="M9 20v-6h6v6"/></svg>
+                  <span>Store Pickup</span>
+                  <small>Free &middot; Ready in 25 min</small>
+                </button>
+                <button type="button" class="seg-btn" data-fulfillment="delivery">
+                  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="6" width="15" height="11" rx="1"/><path d="M16 9h4l3 3v5h-7V9z"/><circle cx="5.5" cy="18.5" r="2"/><circle cx="18.5" cy="18.5" r="2"/></svg>
+                  <span>Delivery</span>
+                  <small>RM 8.00 &middot; Free over RM 80</small>
+                </button>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="custName">Full Name <span class="req">*</span></label>
+                  <input type="text" id="custName" name="custName" placeholder="e.g. Aisyah Rahman" required />
+                  <span class="field-error" id="errCustName"></span>
+                </div>
+                <div class="field">
+                  <label for="custPhone">Phone Number <span class="req">*</span></label>
+                  <input type="tel" id="custPhone" name="custPhone" placeholder="e.g. 012-345 6789" required />
+                  <span class="field-error" id="errCustPhone"></span>
+                </div>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="field">
+                  <label for="custEmail">Email (for receipt)</label>
+                  <input type="email" id="custEmail" name="custEmail" placeholder="e.g. aisyah@email.com" />
+                  <span class="field-error" id="errCustEmail"></span>
+                </div>
+                <div class="field">
+                  <label for="fulfillSlot" id="fulfillSlotLabel">Pickup Time Slot</label>
+                  <select id="fulfillSlot" name="fulfillSlot">
+                    <option value="ASAP (25–35 mins)">ASAP (25–35 mins)</option>
+                    <option value="Today, 2:00 PM – 3:00 PM">Today, 2:00 PM – 3:00 PM</option>
+                    <option value="Today, 4:00 PM – 5:00 PM">Today, 4:00 PM – 5:00 PM</option>
+                    <option value="Today, 6:00 PM – 7:00 PM">Today, 6:00 PM – 7:00 PM</option>
+                    <option value="Tomorrow Morning, 9:00 AM – 10:00 AM">Tomorrow Morning, 9:00 AM – 10:00 AM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="pickupBranchBox" class="info-callout">
+                <strong>Amsyar Bakery — Bangsar Flagship</strong>
+                <span>42 Jalan Telawi 3, Bangsar, 59100 Kuala Lumpur &middot; Open Daily 7:00 AM – 9:00 PM</span>
+              </div>
+
+              <div id="deliveryAddressFields" hidden>
+                <div class="field">
+                  <label for="custAddress">Delivery Address <span class="req">*</span></label>
+                  <textarea id="custAddress" name="custAddress" rows="2" placeholder="Unit no., street name, postcode, city"></textarea>
+                  <span class="field-error" id="errCustAddress"></span>
+                </div>
+                <div class="field">
+                  <label for="deliveryNote">Rider Instructions (optional)</label>
+                  <input type="text" id="deliveryNote" name="deliveryNote" placeholder="e.g. Call upon arrival, leave at guardhouse" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Payment Method -->
+            <div class="card-panel">
+              <div class="panel-head">
+                <span class="panel-step">2</span>
+                <div>
+                  <h2>Payment Method</h2>
+                  <p>Choose your preferred payment option. This checkout is a realistic demo — no real charge is made.</p>
+                </div>
+              </div>
+
+              <div class="payment-methods" role="radiogroup" aria-label="Payment method">
+                <label class="pay-option active" data-method="card">
+                  <input type="radio" name="paymentMethod" value="card" checked />
+                  <span class="pay-radio"></span>
+                  <span class="pay-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                  </span>
+                  <span class="pay-label">
+                    <strong>Credit / Debit Card</strong>
+                    <small>Visa, Mastercard</small>
+                  </span>
+                </label>
+
+                <label class="pay-option" data-method="duitnow">
+                  <input type="radio" name="paymentMethod" value="duitnow" />
+                  <span class="pay-radio"></span>
+                  <span class="pay-icon pay-icon-qr" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3z"/><path d="M19 14h2v2"/><path d="M14 19h2v2"/><path d="M19 19h2v2"/></svg>
+                  </span>
+                  <span class="pay-label">
+                    <strong>DuitNow QR / E-Wallet</strong>
+                    <small>TNG, GrabPay, Maybank</small>
+                  </span>
+                </label>
+
+                <label class="pay-option" data-method="fpx">
+                  <input type="radio" name="paymentMethod" value="fpx" />
+                  <span class="pay-radio"></span>
+                  <span class="pay-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10h18"/><path d="M12 3 2 8v2h20V8L12 3z"/><path d="M5 10v8M9 10v8M15 10v8M19 10v8M2 21h20"/></svg>
+                  </span>
+                  <span class="pay-label">
+                    <strong>FPX Online Banking</strong>
+                    <small>Instant local transfer</small>
+                  </span>
+                </label>
+
+                <label class="pay-option" data-method="cash">
+                  <input type="radio" name="paymentMethod" value="cash" />
+                  <span class="pay-radio"></span>
+                  <span class="pay-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>
+                  </span>
+                  <span class="pay-label">
+                    <strong id="cashOptionTitle">Pay at Counter</strong>
+                    <small id="cashOptionSub">Cash or card on pickup</small>
+                  </span>
+                </label>
+              </div>
+
+              <!-- Card Panel -->
+              <div class="pay-detail-panel" id="payDetailCard">
+                <div class="virtual-card" aria-hidden="true">
+                  <div class="vc-top">
+                    <span class="vc-chip"></span>
+                    <span class="vc-brand" id="vcBrand">CARD</span>
+                  </div>
+                  <div class="vc-number" id="vcNumber">•••• •••• •••• ••••</div>
+                  <div class="vc-bottom">
+                    <div>
+                      <span class="vc-label">CARD HOLDER</span>
+                      <span class="vc-value" id="vcName">YOUR NAME</span>
+                    </div>
+                    <div>
+                      <span class="vc-label">EXPIRES</span>
+                      <span class="vc-value" id="vcExpiry">MM/YY</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="cardNumber">Card Number <span class="req">*</span></label>
+                  <input type="text" id="cardNumber" inputmode="numeric" maxlength="19" placeholder="4532 1234 5678 9012" autocomplete="cc-number" />
+                  <span class="field-error" id="errCardNumber"></span>
+                </div>
+                <div class="field">
+                  <label for="cardHolder">Name on Card <span class="req">*</span></label>
+                  <input type="text" id="cardHolder" placeholder="AISYAH RAHMAN" autocomplete="cc-name" />
+                  <span class="field-error" id="errCardHolder"></span>
+                </div>
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="cardExpiry">Expiry Date <span class="req">*</span></label>
+                    <input type="text" id="cardExpiry" inputmode="numeric" maxlength="5" placeholder="08/29" autocomplete="cc-exp" />
+                    <span class="field-error" id="errCardExpiry"></span>
+                  </div>
+                  <div class="field">
+                    <label for="cardCvv">CVV <span class="req">*</span></label>
+                    <input type="password" id="cardCvv" inputmode="numeric" maxlength="4" placeholder="123" autocomplete="cc-csc" />
+                    <span class="field-error" id="errCardCvv"></span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- DuitNow QR Panel -->
+              <div class="pay-detail-panel" id="payDetailDuitnow" hidden>
+                <div class="qr-card">
+                  <div class="qr-header">
+                    <span class="qr-pill">DuitNow QR</span>
+                    <strong>Amsyar Bakery Sdn. Bhd.</strong>
+                  </div>
+                  <div class="qr-frame" id="duitnowQrBox" aria-label="Sample DuitNow QR code">
+                    <!-- Rendered as clean SVG QR pattern by JS -->
+                  </div>
+                  <div class="qr-amount">
+                    <span>Amount to pay</span>
+                    <strong id="qrAmountDisplay">RM 0.00</strong>
+                  </div>
+                  <p class="qr-hint">Scan using your banking app or e-wallet, then click <strong>"I Have Paid &amp; Confirm"</strong> below.</p>
+                </div>
+                <div class="field">
+                  <label for="qrRefInput">Payment Reference (optional)</label>
+                  <input type="text" id="qrRefInput" placeholder="e.g. DN20261231001" />
+                </div>
+              </div>
+
+              <!-- FPX Panel -->
+              <div class="pay-detail-panel" id="payDetailFpx" hidden>
+                <div class="field">
+                  <label for="fpxBankSelect">Select Your Bank <span class="req">*</span></label>
+                  <select id="fpxBankSelect">
+                    <option value="">-- Choose a participating FPX bank --</option>
+                    <option value="Maybank2u">Maybank2u</option>
+                    <option value="CIMB Clicks">CIMB Clicks</option>
+                    <option value="Public Bank (PBe)">Public Bank (PBe)</option>
+                    <option value="RHB Now">RHB Now</option>
+                    <option value="Hong Leong Connect">Hong Leong Connect</option>
+                    <option value="AmOnline">AmOnline</option>
+                    <option value="Bank Islam">Bank Islam</option>
+                    <option value="BSN Online">BSN Online</option>
+                  </select>
+                  <span class="field-error" id="errFpxBank"></span>
+                </div>
+                <div class="info-callout info-callout-soft">
+                  <strong>Instant Online Transfer</strong>
+                  <span>You'll be verified via simulated FPX confirmation and receive your digital receipt immediately.</span>
+                </div>
+              </div>
+
+              <!-- Cash Panel -->
+              <div class="pay-detail-panel" id="payDetailCash" hidden>
+                <div class="info-callout info-callout-soft">
+                  <strong id="cashPanelTitle">Pay Upon Pickup at Counter</strong>
+                  <span id="cashPanelDesc">Your order will be baked fresh right away. Please prepare the exact amount or tap your card when collecting your order.</span>
+                </div>
+                <div class="field" id="cashChangeField" hidden>
+                  <label for="cashTenderNote">Need change for (optional)</label>
+                  <input type="text" id="cashTenderNote" placeholder="e.g. RM 50 or RM 100 note" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Order Summary Sidebar -->
+          <aside class="checkout-sidebar">
+            <div class="card-panel summary-card">
+              <div class="summary-head">
+                <h2>Order Summary</h2>
+                <button type="button" class="text-btn" id="editCartFromCheckout">Edit Items</button>
+              </div>
+              <div class="summary-items" id="checkoutSummaryItems">
+                <!-- Rendered by JS -->
+              </div>
+
+              <div class="promo-box">
+                <div class="promo-input-wrap">
+                  <input type="text" id="checkoutPromoInput" placeholder="Promo code (AMSYAR10)" aria-label="Promo code" />
+                  <button type="button" class="btn btn-secondary btn-sm" id="checkoutApplyPromoBtn">Apply</button>
+                </div>
+                <div class="promo-feedback" id="checkoutPromoFeedback" hidden></div>
+              </div>
+
+              <div class="totals-list" id="checkoutTotalsList">
+                <!-- Rendered by JS -->
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block btn-lg" id="payNowBtn">
+                <span class="btn-label">Pay Now &amp; Place Order</span>
+                <span class="btn-spinner" hidden></span>
+              </button>
+
+              <div class="secure-note">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>Simulated secure payment &middot; Instant order receipt</span>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: MY ORDERS ==================== -->
+    <section class="view" id="viewOrders" aria-label="My Orders">
+      <div class="container page-section">
+        <div class="orders-page-head">
+          <div>
+            <span class="section-eyebrow">Order History &amp; Live Tracking</span>
+            <h1 class="section-title">My Orders</h1>
+          </div>
+          <button type="button" class="btn btn-primary" data-go-view="menu">
+            + Order More Bakes
+          </button>
+        </div>
+
+        <div class="orders-stats" id="ordersStatsBar">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="filter-bar orders-filter-bar">
+          <div class="category-tabs" id="orderStatusTabs" role="tablist" aria-label="Order status filters">
+            <button type="button" class="cat-tab active" data-status="all" role="tab" aria-selected="true">All Orders</button>
+            <button type="button" class="cat-tab" data-status="active" role="tab" aria-selected="false">In Progress</button>
+            <button type="button" class="cat-tab" data-status="completed" role="tab" aria-selected="false">Completed</button>
+            <button type="button" class="cat-tab" data-status="cancelled" role="tab" aria-selected="false">Cancelled</button>
+          </div>
+          <div class="search-box search-box-sm">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+            </svg>
+            <input type="search" id="orderSearchInput" placeholder="Search order ID or item..." aria-label="Search orders" />
+          </div>
+        </div>
+
+        <div class="orders-list" id="ordersListContainer">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="empty-card" id="ordersEmptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">📦</div>
+          <h2>No orders found</h2>
+          <p>Place your first order from Amsyar Bakery to track its baking progress and view your receipt here.</p>
+          <button type="button" class="btn btn-primary" data-go-view="menu">Explore Menu</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CART DRAWER ==================== -->
+  <div class="backdrop" id="cartBackdrop" hidden></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2>Your Basket</h2>
+        <span id="drawerItemCountText">0 items selected</span>
+      </div>
+      <button type="button" class="icon-close" id="closeCartBtn" aria-label="Close cart">&times;</button>
+    </div>
+
+    <div class="drawer-fulfillment">
+      <button type="button" class="mini-seg active" data-cart-fulfillment="pickup">Pickup (Free)</button>
+      <button type="button" class="mini-seg" data-cart-fulfillment="delivery">Delivery (RM 8)</button>
+    </div>
+
+    <div class="drawer-body" id="cartItemsContainer">
+      <!-- Rendered by JS -->
+    </div>
+
+    <div class="drawer-empty" id="cartEmptyState">
+      <div class="empty-icon" aria-hidden="true">🧺</div>
+      <h3>Your basket is empty</h3>
+      <p>Tap any cake, pastry, bread, or gift box to start building your Amsyar Bakery order.</p>
+      <button type="button" class="btn btn-secondary" id="cartBrowseBtn">Browse Menu</button>
+    </div>
+
+    <div class="drawer-footer" id="cartFooter" hidden>
+      <div class="free-delivery-banner" id="freeDeliveryBanner" hidden></div>
+      <div class="promo-box promo-box-compact">
+        <div class="promo-input-wrap">
+          <input type="text" id="cartPromoInput" placeholder="Promo code (AMSYAR10)" aria-label="Cart promo code" />
+          <button type="button" class="btn btn-secondary btn-sm" id="cartApplyPromoBtn">Apply</button>
+        </div>
+        <div class="promo-feedback" id="cartPromoFeedback" hidden></div>
+      </div>
+      <div class="totals-list" id="cartTotalsList"></div>
+      <button type="button" class="btn btn-primary btn-block btn-lg" id="proceedToCheckoutBtn">
+        Buy Order &amp; Pay
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </button>
+      <button type="button" class="text-btn clear-cart-btn" id="clearCartBtn">Clear Basket</button>
+    </div>
+  </aside>
+
+  <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="productModalBackdrop" hidden>
+    <div class="modal product-modal" id="productModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+      <button type="button" class="icon-close modal-close" id="closeProductModalBtn" aria-label="Close product details">&times;</button>
+      <div class="pm-grid">
+        <div class="pm-media">
+          <img id="pmImage" src="" alt="" />
+          <span class="badge pm-badge" id="pmBadge" hidden></span>
+        </div>
+        <div class="pm-content">
+          <span class="pm-category" id="pmCategory"></span>
+          <h2 id="pmTitle"></h2>
+          <p class="pm-desc" id="pmDescription"></p>
+          <div class="pm-meta-tags" id="pmTags"></div>
+
+          <div class="pm-section" id="pmOptionsSection">
+            <label class="pm-label">Choose Option</label>
+            <div class="variant-grid" id="pmVariantsGrid"></div>
+          </div>
+
+          <div class="pm-section">
+            <label class="pm-label" for="pmNoteInput">Special Request (optional)</label>
+            <input type="text" id="pmNoteInput" class="pm-input" placeholder='e.g. "Less sweet", "Happy Birthday card", "Sliced thick"' />
+          </div>
+
+          <div class="pm-footer">
+            <div class="qty-stepper qty-stepper-lg">
+              <button type="button" id="pmQtyMinus" aria-label="Decrease quantity">&minus;</button>
+              <span id="pmQtyValue">1</span>
+              <button type="button" id="pmQtyPlus" aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg pm-add-btn" id="pmAddToCartBtn">
+              Add to Basket &middot; <span id="pmTotalBtnPrice">RM 0.00</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER DETAIL / RECEIPT MODAL ==================== -->
+  <div class="modal-backdrop" id="orderModalBackdrop" hidden>
+    <div class="modal receipt-modal" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="omTitle">
+      <button type="button" class="icon-close modal-close" id="closeOrderModalBtn" aria-label="Close order details">&times;</button>
+      <div id="orderModalContent">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAYMENT SUCCESS MODAL ==================== -->
+  <div class="modal-backdrop" id="successModalBackdrop" hidden>
+    <div class="modal success-modal" id="successModal" role="dialog" aria-modal="true" aria-labelledby="smTitle">
+      <div class="success-check" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+      </div>
+      <span class="section-eyebrow">Payment Confirmed</span>
+      <h2 id="smTitle">Thank you for your order!</h2>
+      <p class="sm-subtitle" id="smSubtitle">Our bakers are preheating the ovens and preparing your fresh bakes.</p>
+      <div class="sm-summary" id="smSummary"></div>
+      <div class="sm-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="smViewOrderBtn">View &amp; Track Order</button>
+        <button type="button" class="btn btn-secondary btn-lg" id="smContinueBtn">Back to Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong class="font-serif">Amsyar Bakery</strong>
+        <p>Artisan cakes, laminated pastries, sourdough loaves &amp; handcrafted coffee baked fresh every morning in Bangsar, Kuala Lumpur.</p>
+      </div>
+      <div class="footer-cols">
+        <div>
+          <h4>Hours</h4>
+          <p>Mon – Sun: 7:00 AM – 9:00 PM</p>
+          <p>Fresh sourdough out at 10:00 AM</p>
+        </div>
+        <div>
+          <h4>Visit &amp; Contact</h4>
+          <p>42 Jalan Telawi 3, Bangsar</p>
+          <p>+60 3-2284 7190 &middot; hello@amsyarbakery.my</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>&copy; 2026 Amsyar Bakery. All rights reserved.</span>
+        <span>Demo ordering &amp; payment experience</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Floating Mobile Cart Bar -->
+  <div class="mobile-cart-bar" id="mobileCartBar" hidden>
+    <div class="mcb-info">
+      <span id="mcbCount">0 items</span>
+      <strong id="mcbTotal">RM 0.00</strong>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="mcbOpenCartBtn">View Basket</button>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
